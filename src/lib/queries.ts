@@ -1,6 +1,6 @@
-import { and, asc, desc, eq, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
-import { designs, products } from "@/db/schema";
+import { designs, orderItems, orders, products } from "@/db/schema";
 
 export type ShopFilters = { section?: string; fit?: string; sort?: string };
 
@@ -28,4 +28,26 @@ export async function getProduct(slug: string) {
 
 export async function getDesigns() {
   return db.select().from(designs).where(eq(designs.active, true)).orderBy(asc(designs.createdAt));
+}
+
+export async function getNewArrivals(limit = 12) {
+  return db.select().from(products).where(eq(products.active, true)).orderBy(desc(products.createdAt)).limit(limit);
+}
+
+/** Top sellers by units in paid orders; filled up with featured/newest products when sales are thin. */
+export async function getBestsellers(section: "men" | "women", limit = 10) {
+  const sold = await db
+    .select({ id: orderItems.productId, units: sql<number>`sum(${orderItems.qty})`.mapWith(Number) })
+    .from(orderItems)
+    .innerJoin(orders, eq(orderItems.orderId, orders.id))
+    .where(inArray(orders.status, ["paid", "printing", "shipped", "delivered"]))
+    .groupBy(orderItems.productId);
+  const units = new Map(sold.map((s) => [s.id, s.units]));
+  const rows = await db
+    .select()
+    .from(products)
+    .where(and(eq(products.active, true), eq(products.section, section)));
+  return rows
+    .sort((a, b) => (units.get(b.id) ?? 0) - (units.get(a.id) ?? 0) || Number(b.featured) - Number(a.featured))
+    .slice(0, limit);
 }

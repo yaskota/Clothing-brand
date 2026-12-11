@@ -24,12 +24,12 @@ function Column({ tees, className, offset }: { tees: HangingTee[]; className: st
   );
 }
 
-export function HangingTees({ left, right, center }: { left: HangingTee[]; right: HangingTee[]; center: HangingTee }) {
+export function HangingTees({ left, right, center, className = "h-[520px] sm:h-[700px]" }: { left: HangingTee[]; right: HangingTee[]; center: HangingTee; className?: string }) {
   return (
-    <div className="relative h-[520px] sm:h-[700px]" aria-hidden>
+    <div className={`relative ${className}`} aria-hidden>
       <Column tees={left} className="rise" />
       <Column tees={right} className="rise-slow" offset />
-      <div className="absolute left-1/2 top-1/2 w-[46%] -translate-x-1/2 -translate-y-1/2">
+      <div className="absolute left-1/2 top-1/2 w-[44%] -translate-x-1/2 -translate-y-1/2">
         <div className="floaty">
           <div className="p3d">
             <div className="swing">
@@ -38,12 +38,12 @@ export function HangingTees({ left, right, center }: { left: HangingTee[]; right
           </div>
         </div>
         <div className="mx-auto mt-4 h-6 w-3/5 rounded-[50%] bg-[radial-gradient(rgba(0,0,0,.6),transparent_70%)]" />
-        <div className="glass absolute -left-[12%] top-[8%] rounded-2xl px-3.5 py-2.5 text-xs">
+        <div className="glass absolute -left-[12%] top-[8%] hidden rounded-2xl sm:block px-3.5 py-2.5 text-xs">
           <b className="font-display text-base">250 GSM</b>
           <br />
           <span className="text-muted">heavyweight cotton</span>
         </div>
-        <div className="glass absolute -right-[10%] bottom-[20%] flex items-center gap-2 rounded-2xl px-3.5 py-2.5 text-xs">
+        <div className="glass absolute -right-[10%] bottom-[20%] hidden sm:flex items-center gap-2 rounded-2xl px-3.5 py-2.5 text-xs">
           <span className="h-2 w-2 rounded-full bg-pink-300" />
           Print front + back
         </div>

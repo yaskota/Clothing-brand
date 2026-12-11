@@ -84,3 +84,14 @@
 @media (prefers-reduced-motion: reduce) {
   .swing, .floaty, .rise, .rise-slow, .pop, .pulse-ring, .cursor-in { animation: none !important; }
 }
+
+/* Snitch-style announcement ticker + horizontal rails */
+.marquee { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.rail { scroll-snap-type: x mandatory; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; }
+.slide-in { animation: slide-in .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes slide-in { from { opacity: 0; transform: translateY(24px); } }
+@media (prefers-reduced-motion: reduce) { .marquee, .slide-in { animation: none !important; } }

@@ -2,12 +2,12 @@
 
 E-commerce site for the **just a** clothing brand: premium 250 GSM tees for men, crop and baby tees for women, and a **Design Studio** where customers put designs (uploaded by the admin) and their own text on the front and back, check a preview, and pay online.
 
-**Stack:** Next.js 15 (App Router) · React 19 · Tailwind CSS 4 · Node.js API routes · PostgreSQL with Drizzle ORM · Razorpay payments · Framer Motion.
+**Stack:** Next.js 15 (App Router) · React 19 · Tailwind CSS 4 · Node.js API routes · PostgreSQL with Drizzle ORM · Razorpay payments.
 
 ## Features
 
 **Store**
-- Animated home page: hanging 3D-style tees that rise and swing, an auto-playing "how the Studio works" demo, and product sections that slide in as you scroll
+- Home page laid out like Snitch: scrolling announcement bar, centered-logo header with a side menu, full-width banner slideshow (hanging 3D-style tees), shop-by-category grid, New Arrivals and Bestsellers (Men / Women) product rows, and an auto-playing "how the Studio works" demo
 - Shop with filters (Men / Women, fit, price sort)
 - Design Studio on every customizable product: colour, size, front/back designs, suggested print spots (★ best), custom text, live preview, and a **"Check your design"** step before it goes in the bag
 - Bag and wishlist (saved in the browser), mobile tab bar inspired by shopping apps

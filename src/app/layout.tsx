@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { Announcement } from "@/components/Announcement";
 import { Footer } from "@/components/Footer";
 import { GarmentDefs } from "@/components/Garment";
 import { Header } from "@/components/Header";
@@ -25,6 +26,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body className="min-h-screen overflow-x-hidden bg-ink">
         <GarmentDefs />
+        <Announcement />
         <Header user={user} />
         <main className="relative">{children}</main>
         <Footer />
